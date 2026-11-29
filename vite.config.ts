@@ -1,3 +1,4 @@
+
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
@@ -27,10 +28,17 @@ export default defineConfig({
                 },
             },
         }),
-        wayfinder({
-            formVariants: true,
-        }),
+
+        // Skip Wayfinder generation on Vercel
+        ...(process.env.VERCEL
+            ? []
+            : [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]),
     ]),
+
     server: {
         watch: {
             ignored: [
@@ -42,6 +50,7 @@ export default defineConfig({
             ],
         },
     },
+
     lint: {
         ignorePatterns: [
             'vendor/**',
@@ -59,6 +68,7 @@ export default defineConfig({
             typeAware: true,
         },
     },
+
     fmt: {
         printWidth: 80,
         tabWidth: 4,
